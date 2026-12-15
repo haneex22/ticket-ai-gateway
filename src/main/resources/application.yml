@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: ticket-ai-gateway
+  jmx:
+    enabled: true
+server:
+  address: 127.0.0.1
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+
+llm:
+  active-provider: ${LLM_ACTIVE_PROVIDER:openai-emulated}
+  fallback-provider: ${LLM_FALLBACK_PROVIDER:internal}
+  attempt-timeout: ${LLM_ATTEMPT_TIMEOUT:300ms}
+  max-attempts: ${LLM_MAX_ATTEMPTS:2}
+  emulator-mode: ${LLM_EMULATOR_MODE:OK}
